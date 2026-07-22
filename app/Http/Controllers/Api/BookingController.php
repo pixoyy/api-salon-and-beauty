@@ -32,6 +32,12 @@ class BookingController extends Controller
             $query->where('status', $request->status);
         }
 
+        $dateFrom = $request->query('date_from');
+        $dateTo = $request->query('date_to');
+
+        if ($dateFrom) $query->where('booking_date', '>=', $dateFrom);
+        if ($dateTo) $query->where('booking_date', '<=', $dateTo);
+
         return $this->success(
             BookingListResource::collection(
                 $query->orderBy('created_at', 'desc')->get()

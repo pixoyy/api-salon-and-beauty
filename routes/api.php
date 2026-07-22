@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DiscountController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ServiceController;
@@ -41,6 +42,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('{id}', [BookingController::class, 'update']);
         Route::patch('{id}/cancel', [BookingController::class, 'cancel']);
     });
+
+    Route::get('dashboard', [DashboardController::class, 'index']);
 
     Route::get('stylists/{stylist}/reviews', [ReviewController::class, 'index']);
     Route::post('reviews', [ReviewController::class, 'store']);

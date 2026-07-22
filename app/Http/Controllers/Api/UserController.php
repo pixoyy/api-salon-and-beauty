@@ -10,6 +10,7 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -26,7 +27,18 @@ class UserController extends Controller
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
         $user = $request->user();
-        $user->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('avatar')) {
+            if ($user->image_url) {
+                Storage::disk('public')->delete($user->image_url);
+            }
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $data['image_url'] = $path;
+            unset($data['avatar']);
+        }
+
+        $user->update($data);
 
         return $this->success(
             new UserResource($user->fresh()),

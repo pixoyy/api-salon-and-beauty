@@ -43,15 +43,24 @@ class StylistController extends Controller
     public function search(Request $request): JsonResponse
     {
         $q = $request->query('q');
+        $minRating = $request->query('min_rating');
 
-        $stylists = Stylist::where('name', 'LIKE', "%{$q}%")
-            ->orWhere('specialization', 'LIKE', "%{$q}%")
-            ->orWhere('skills', 'LIKE', "%{$q}%")
-            ->orderBy('rating', 'desc')
-            ->get();
+        $query = Stylist::query();
+
+        if ($q) {
+            $query->where(function ($qb) use ($q) {
+                $qb->where('name', 'LIKE', "%{$q}%")
+                  ->orWhere('specialization', 'LIKE', "%{$q}%")
+                  ->orWhere('skills', 'LIKE', "%{$q}%");
+            });
+        }
+
+        if ($minRating) {
+            $query->where('rating', '>=', (float) $minRating);
+        }
 
         return $this->success(
-            StylistResource::collection($stylists),
+            StylistResource::collection($query->orderBy('rating', 'desc')->get()),
             'Hasil pencarian'
         );
     }

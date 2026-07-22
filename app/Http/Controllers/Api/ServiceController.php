@@ -43,14 +43,24 @@ class ServiceController extends Controller
     public function search(Request $request): JsonResponse
     {
         $q = $request->query('q');
+        $minPrice = $request->query('min_price');
+        $maxPrice = $request->query('max_price');
 
-        $services = Service::where('name', 'LIKE', "%{$q}%")
-            ->orWhere('category', 'LIKE', "%{$q}%")
-            ->orWhere('description', 'LIKE', "%{$q}%")
-            ->get();
+        $query = Service::query();
+
+        if ($q) {
+            $query->where(function ($qb) use ($q) {
+                $qb->where('name', 'LIKE', "%{$q}%")
+                  ->orWhere('category', 'LIKE', "%{$q}%")
+                  ->orWhere('description', 'LIKE', "%{$q}%");
+            });
+        }
+
+        if ($minPrice) $query->where('price', '>=', (float) $minPrice);
+        if ($maxPrice) $query->where('price', '<=', (float) $maxPrice);
 
         return $this->success(
-            ServiceResource::collection($services),
+            ServiceResource::collection($query->get()),
             'Hasil pencarian'
         );
     }
