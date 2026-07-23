@@ -15,10 +15,22 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Dashboard
+ *
+ * Halaman utama aplikasi.
+ */
 class DashboardController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Dashboard
+     *
+     * Mengembalikan data untuk halaman utama: salam, promo, booking selanjutnya, layanan populer, rekomendasi stylist.
+     *
+     * @authenticated
+     */
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();

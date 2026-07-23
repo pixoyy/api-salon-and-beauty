@@ -11,10 +11,22 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Reviews
+ *
+ * Lihat dan kirim review untuk stylist.
+ */
 class ReviewController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Daftar Review
+     *
+     * @urlParam stylist required ID stylist. Example: stylist-abc123
+     *
+     * @authenticated
+     */
     public function index(string $stylistId): JsonResponse
     {
         try {
@@ -34,6 +46,16 @@ class ReviewController extends Controller
         );
     }
 
+    /**
+     * Kirim Review
+     *
+     * @bodyParam stylist_id string required ID stylist. Example: stylist-abc123
+     * @bodyParam rating integer required Rating 1-5. Example: 5
+     * @bodyParam comment string Komentar. Example: Pelayanan sangat memuaskan
+     * @bodyParam booking_id string ID booking terkait. Example: bk-abc12345
+     *
+     * @authenticated
+     */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([

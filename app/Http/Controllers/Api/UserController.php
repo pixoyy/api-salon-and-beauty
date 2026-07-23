@@ -12,10 +12,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @group User Profile
+ *
+ * Manajemen profil user.
+ */
 class UserController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Lihat Profil
+     *
+     * @authenticated
+     */
     public function profile(Request $request): JsonResponse
     {
         return $this->success(
@@ -24,6 +34,11 @@ class UserController extends Controller
         );
     }
 
+    /**
+     * Update Profil
+     *
+     * @authenticated
+     */
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
         $user = $request->user();
@@ -46,6 +61,11 @@ class UserController extends Controller
         );
     }
 
+    /**
+     * Ubah Password
+     *
+     * @authenticated
+     */
     public function changePassword(ChangePasswordRequest $request): JsonResponse
     {
         $user = $request->user();

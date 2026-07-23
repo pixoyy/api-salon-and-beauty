@@ -9,10 +9,20 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Discounts
+ *
+ * Lihat promo aktif dan validasi kode diskon.
+ */
 class DiscountController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Promo Aktif
+     *
+     * @authenticated
+     */
     public function active(): JsonResponse
     {
         return $this->success(
@@ -21,6 +31,14 @@ class DiscountController extends Controller
         );
     }
 
+    /**
+     * Validasi Kode Diskon
+     *
+     * @bodyParam code string required Kode diskon. Example: PROMO50
+     * @bodyParam subtotal numeric required Total belanja sebelum diskon. Example: 150000
+     *
+     * @authenticated
+     */
     public function validate(Request $request): JsonResponse
     {
         $request->validate([

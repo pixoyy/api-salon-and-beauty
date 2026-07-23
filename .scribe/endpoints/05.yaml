@@ -1,0 +1,582 @@
+name: Bookings
+description: |-
+
+  Manajemen booking (CRUD) dan pengecekan ketersediaan.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/bookings
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Daftar Booking'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      status:
+        custom: []
+        name: status
+        description: 'Filter berdasarkan status.'
+        required: false
+        example: upcoming
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      date_from:
+        custom: []
+        name: date_from
+        description: 'Filter tanggal awal (Y-m-d).'
+        required: false
+        example: '2025-01-01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      date_to:
+        custom: []
+        name: date_to
+        description: 'Filter tanggal akhir (Y-m-d).'
+        required: false
+        example: '2025-12-31'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      status: upcoming
+      date_from: '2025-01-01'
+      date_to: '2025-12-31'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/bookings/available-slots
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Cek Slot Tersedia'
+      description: 'Mengembalikan daftar jam yang tersedia untuk stylist dan tanggal tertentu.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      stylist_id:
+        custom: []
+        name: stylist_id
+        description: 'ID stylist.'
+        required: true
+        example: stylist-abc123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      date:
+        custom: []
+        name: date
+        description: 'Tanggal (Y-m-d).'
+        required: true
+        example: '2025-08-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      service_ids:
+        custom: []
+        name: service_ids
+        description: 'ID layanan untuk menghitung durasi.'
+        required: false
+        example:
+          - svc-abc123
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      stylist_id: stylist-abc123
+      date: '2025-08-15'
+      service_ids:
+        - svc-abc123
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/bookings/check-availability
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Cek Ketersediaan Slot'
+      description: 'Mengecek apakah slot tertentu tersedia.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      stylist_id:
+        custom: []
+        name: stylist_id
+        description: 'ID stylist.'
+        required: true
+        example: stylist-abc123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      date:
+        custom: []
+        name: date
+        description: 'Tanggal (Y-m-d).'
+        required: true
+        example: '2025-08-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      time:
+        custom: []
+        name: time
+        description: 'Jam (H:i).'
+        required: true
+        example: '14:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      service_ids:
+        custom: []
+        name: service_ids
+        description: 'ID layanan.'
+        required: true
+        example:
+          - svc-abc123
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      stylist_id: stylist-abc123
+      date: '2025-08-15'
+      time: '14:00'
+      service_ids:
+        - svc-abc123
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/bookings
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Buat Booking'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      stylist_id:
+        custom: []
+        name: stylist_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      service_ids:
+        custom: []
+        name: service_ids
+        description: 'Must match an existing stored value.'
+        required: true
+        example:
+          - architecto
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      booking_date:
+        custom: []
+        name: booking_date
+        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>today</code>.'
+        required: true
+        example: '2052-08-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      booking_time:
+        custom: []
+        name: booking_time
+        description: 'Must be a valid date in the format <code>H:i</code>.'
+        required: true
+        example: '07:37'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      notes:
+        custom: []
+        name: notes
+        description: 'Must not be greater than 500 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      discount_code:
+        custom: []
+        name: discount_code
+        description: 'Must match an existing stored value. Must not be greater than 20 characters.'
+        required: false
+        example: gzmiyvdljnikhway
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      stylist_id: architecto
+      service_ids:
+        - architecto
+      booking_date: '2052-08-15'
+      booking_time: '07:37'
+      notes: 'n'
+      discount_code: gzmiyvdljnikhway
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/bookings/{id}'
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Detail Booking'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'ID booking.'
+        required: true
+        example: bk-abc12345
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: bk-abc12345
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/bookings/{id}'
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update Booking'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'ID booking.'
+        required: true
+        example: bk-abc12345
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: bk-abc12345
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      booking_date:
+        custom: []
+        name: booking_date
+        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date after or equal to <code>today</code>.'
+        required: false
+        example: '2052-08-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      booking_time:
+        custom: []
+        name: booking_time
+        description: 'Must be a valid date in the format <code>H:i</code>.'
+        required: false
+        example: '07:37'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      notes:
+        custom: []
+        name: notes
+        description: 'Must not be greater than 500 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      booking_date: '2052-08-15'
+      booking_time: '07:37'
+      notes: 'n'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/bookings/{id}/cancel'
+    metadata:
+      custom: []
+      groupName: Bookings
+      groupDescription: |-
+
+        Manajemen booking (CRUD) dan pengecekan ketersediaan.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Batalkan Booking'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'ID booking.'
+        required: true
+        example: bk-abc12345
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: bk-abc12345
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      reason:
+        custom: []
+        name: reason
+        description: 'Alasan pembatalan.'
+        required: false
+        example: 'Ada keperluan mendadak'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      reason: 'Ada keperluan mendadak'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

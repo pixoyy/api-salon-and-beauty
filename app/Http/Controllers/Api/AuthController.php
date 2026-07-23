@@ -12,10 +12,22 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * @group Authentication
+ *
+ * Register, login, logout, dan manajemen token.
+ */
 class AuthController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Register
+     *
+     * Membuat akun baru dan mengembalikan token akses.
+     *
+     * @unauthenticated
+     */
     public function register(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
@@ -33,6 +45,13 @@ class AuthController extends Controller
         ], 'Registrasi berhasil');
     }
 
+    /**
+     * Login
+     *
+     * Login menggunakan email atau nomor telepon.
+     *
+     * @unauthenticated
+     */
     public function login(LoginRequest $request): JsonResponse
     {
         $user = User::where('email', $request->identifier)
@@ -51,6 +70,13 @@ class AuthController extends Controller
         ], 'Login berhasil');
     }
 
+    /**
+     * Logout
+     *
+     * Menghapus token akses saat ini.
+     *
+     * @authenticated
+     */
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -58,11 +84,25 @@ class AuthController extends Controller
         return $this->success(null, 'Logout berhasil');
     }
 
+    /**
+     * Profile Saya
+     *
+     * Mengambil data user yang sedang login.
+     *
+     * @authenticated
+     */
     public function me(Request $request): JsonResponse
     {
         return $this->success(new UserResource($request->user()), 'Data user');
     }
 
+    /**
+     * Refresh Token
+     *
+     * Menghapus token lama dan membuat token baru.
+     *
+     * @authenticated
+     */
     public function refresh(Request $request): JsonResponse
     {
         $user = $request->user();

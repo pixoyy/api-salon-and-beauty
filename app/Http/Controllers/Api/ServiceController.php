@@ -10,10 +10,22 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Services
+ *
+ * Lihat dan cari layanan.
+ */
 class ServiceController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Daftar Layanan
+     *
+     * @queryParam category Filter berdasarkan kategori. Example: Hair
+     *
+     * @authenticated
+     */
     public function index(Request $request): JsonResponse
     {
         $query = Service::query();
@@ -28,6 +40,13 @@ class ServiceController extends Controller
         );
     }
 
+    /**
+     * Detail Layanan
+     *
+     * @urlParam id required ID layanan. Example: svc-abc123
+     *
+     * @authenticated
+     */
     public function show(string $id): JsonResponse
     {
         try {
@@ -40,6 +59,15 @@ class ServiceController extends Controller
         }
     }
 
+    /**
+     * Cari Layanan
+     *
+     * @queryParam q Kata kunci pencarian. Example: potong rambut
+     * @queryParam min_price Harga minimal. Example: 50000
+     * @queryParam max_price Harga maksimal. Example: 200000
+     *
+     * @authenticated
+     */
     public function search(Request $request): JsonResponse
     {
         $q = $request->query('q');

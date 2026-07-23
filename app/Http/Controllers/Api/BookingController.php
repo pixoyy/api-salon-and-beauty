@@ -19,10 +19,24 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
+/**
+ * @group Bookings
+ *
+ * Manajemen booking (CRUD) dan pengecekan ketersediaan.
+ */
 class BookingController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Daftar Booking
+     *
+     * @queryParam status Filter berdasarkan status. Example: upcoming
+     * @queryParam date_from Filter tanggal awal (Y-m-d). Example: 2025-01-01
+     * @queryParam date_to Filter tanggal akhir (Y-m-d). Example: 2025-12-31
+     *
+     * @authenticated
+     */
     public function index(Request $request): JsonResponse
     {
         $query = Booking::with(['stylist:id,name', 'items:booking_id,service_name'])
@@ -46,6 +60,13 @@ class BookingController extends Controller
         );
     }
 
+    /**
+     * Detail Booking
+     *
+     * @urlParam id required ID booking. Example: bk-abc12345
+     *
+     * @authenticated
+     */
     public function show(string $id, Request $request): JsonResponse
     {
         try {
@@ -62,6 +83,11 @@ class BookingController extends Controller
         }
     }
 
+    /**
+     * Buat Booking
+     *
+     * @authenticated
+     */
     public function store(CreateBookingRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -108,6 +134,13 @@ class BookingController extends Controller
         );
     }
 
+    /**
+     * Update Booking
+     *
+     * @urlParam id required ID booking. Example: bk-abc12345
+     *
+     * @authenticated
+     */
     public function update(string $id, UpdateBookingRequest $request): JsonResponse
     {
         try {
@@ -140,6 +173,15 @@ class BookingController extends Controller
         }
     }
 
+    /**
+     * Batalkan Booking
+     *
+     * @urlParam id required ID booking. Example: bk-abc12345
+     *
+     * @bodyParam reason string Alasan pembatalan. Example: Ada keperluan mendadak
+     *
+     * @authenticated
+     */
     public function cancel(string $id, Request $request): JsonResponse
     {
         try {
@@ -162,6 +204,17 @@ class BookingController extends Controller
         }
     }
 
+    /**
+     * Cek Slot Tersedia
+     *
+     * Mengembalikan daftar jam yang tersedia untuk stylist dan tanggal tertentu.
+     *
+     * @bodyParam stylist_id string required ID stylist. Example: stylist-abc123
+     * @bodyParam date string required Tanggal (Y-m-d). Example: 2025-08-15
+     * @bodyParam service_ids array ID layanan untuk menghitung durasi. Example: ["svc-abc123"]
+     *
+     * @authenticated
+     */
     public function availableSlots(Request $request): JsonResponse
     {
         $request->validate([
@@ -188,6 +241,18 @@ class BookingController extends Controller
         ], 'Slot tersedia');
     }
 
+    /**
+     * Cek Ketersediaan Slot
+     *
+     * Mengecek apakah slot tertentu tersedia.
+     *
+     * @bodyParam stylist_id string required ID stylist. Example: stylist-abc123
+     * @bodyParam date string required Tanggal (Y-m-d). Example: 2025-08-15
+     * @bodyParam time string required Jam (H:i). Example: 14:00
+     * @bodyParam service_ids string[] required ID layanan. Example: ["svc-abc123"]
+     *
+     * @authenticated
+     */
     public function checkAvailability(Request $request): JsonResponse
     {
         $request->validate([

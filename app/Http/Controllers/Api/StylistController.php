@@ -11,10 +11,24 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group Stylists
+ *
+ * Lihat dan cari stylist.
+ */
 class StylistController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Daftar Stylist
+     *
+     * Mengambil daftar semua stylist. Bisa filter berdasarkan spesialisasi.
+     *
+     * @queryParam specialization Filter berdasarkan spesialisasi. Example: Hair
+     *
+     * @authenticated
+     */
     public function index(Request $request): JsonResponse
     {
         $query = Stylist::query();
@@ -29,6 +43,13 @@ class StylistController extends Controller
         );
     }
 
+    /**
+     * Detail Stylist
+     *
+     * @urlParam id required ID stylist. Example: stylist-abc123
+     *
+     * @authenticated
+     */
     public function show(string $id): JsonResponse
     {
         try {
@@ -40,6 +61,14 @@ class StylistController extends Controller
         }
     }
 
+    /**
+     * Cari Stylist
+     *
+     * @queryParam q Kata kunci pencarian. Example: hair stylist
+     * @queryParam min_rating Rating minimal. Example: 4
+     *
+     * @authenticated
+     */
     public function search(Request $request): JsonResponse
     {
         $q = $request->query('q');
