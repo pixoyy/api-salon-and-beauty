@@ -18,13 +18,13 @@ class BookingDetailResource extends BookingListResource
                 $this->items->map(fn ($item) => [
                     'service_id' => $item->service_id,
                     'service_name' => $item->service_name,
-                    'service_price' => $item->service_price,
+                    'service_price' => (int) $item->service_price,
                     'duration_minutes' => $item->duration_minutes,
                 ])
             ),
             'notes' => $this->notes,
             'discount_code' => $this->discount_code,
-            'discount_amount' => $this->discount_amount,
+            'discount_amount' => (int) $this->discount_amount,
             'cancelled_at' => $this->cancelled_at,
             'cancellation_reason' => $this->cancellation_reason,
         ]);

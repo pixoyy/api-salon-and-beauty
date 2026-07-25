@@ -7,7 +7,7 @@ use App\Models\Booking;
 class BookingAvailabilityService
 {
     const OPEN_TIME = '08:00';
-    const CLOSE_TIME = '20:00';
+    const CLOSE_TIME = '21:00';
     const SLOT_DURATION_MINUTES = 60;
 
     public function getAvailableSlots(string $stylistId, string $date, int $durationMinutes): array
@@ -68,7 +68,7 @@ class BookingAvailabilityService
         $closeMinutes = $this->timeToMinutes(self::CLOSE_TIME);
 
         if ($startMinutes < $openMinutes || $endMinutes > $closeMinutes) {
-            return 'Jam di luar operasional 08:00-20:00';
+            return 'Jam di luar operasional 08:00-21:00';
         }
 
         $bookings = Booking::where('stylist_id', $stylistId)
@@ -96,7 +96,7 @@ class BookingAvailabilityService
     private function generateDefaultSlots(): array
     {
         $slots = [];
-        for ($hour = 8; $hour <= 19; $hour++) {
+        for ($hour = 8; $hour <= 20; $hour++) {
             $time = sprintf('%02d:00', $hour);
             $slots[] = [
                 'time' => $time,

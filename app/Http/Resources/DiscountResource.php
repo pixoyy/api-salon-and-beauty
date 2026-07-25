@@ -12,9 +12,9 @@ class DiscountResource extends JsonResource
         return [
             'code' => $this->code,
             'title' => $this->title,
-            'percent' => $this->percent,
-            'max_amount' => $this->max_amount,
-            'min_spend' => $this->min_spend,
+            'percent' => (int) $this->percent,
+            'max_amount' => (int) $this->max_amount,
+            'min_spend' => (int) $this->min_spend,
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'is_active' => $this->is_active,

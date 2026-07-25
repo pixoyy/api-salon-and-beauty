@@ -24,8 +24,8 @@ class BookingListResource extends JsonResource
                     'service_name' => $item->service_name,
                 ])
             ),
-            'subtotal' => $this->subtotal,
-            'total_price' => $this->total_price,
+            'subtotal' => (int) $this->subtotal,
+            'total_price' => (int) $this->total_price,
             'created_at' => $this->created_at,
         ];
     }

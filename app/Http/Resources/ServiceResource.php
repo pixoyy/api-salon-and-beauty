@@ -15,7 +15,7 @@ class ServiceResource extends JsonResource
             'category' => $this->category,
             'description' => $this->description,
             'duration_minutes' => $this->duration_minutes,
-            'price' => $this->price,
+            'price' => (int) $this->price,
             'is_popular' => $this->is_popular,
         ];
     }
