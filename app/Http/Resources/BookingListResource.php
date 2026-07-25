@@ -21,10 +21,12 @@ class BookingListResource extends JsonResource
             ]),
             'items' => $this->whenLoaded('items', fn () =>
                 $this->items->map(fn ($item) => [
+                    'service_id' => $item->service_id,
                     'service_name' => $item->service_name,
                 ])
             ),
             'subtotal' => (int) $this->subtotal,
+            'discount_amount' => (int) $this->discount_amount,
             'total_price' => (int) $this->total_price,
             'created_at' => $this->created_at,
         ];

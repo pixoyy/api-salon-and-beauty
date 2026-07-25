@@ -39,7 +39,7 @@ class BookingController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Booking::with(['stylist:id,name', 'items:booking_id,service_name'])
+        $query = Booking::with(['stylist:id,name', 'items:booking_id,service_id,service_name'])
             ->where('customer_id', $request->user()->id);
 
         if ($request->status) {
