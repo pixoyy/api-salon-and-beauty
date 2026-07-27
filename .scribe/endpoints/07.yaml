@@ -1,0 +1,148 @@
+name: Reviews
+description: |-
+
+  Lihat dan kirim review untuk stylist.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/stylists/{stylist}/reviews'
+    metadata:
+      custom: []
+      groupName: Reviews
+      groupDescription: |-
+
+        Lihat dan kirim review untuk stylist.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Daftar Review'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      stylist:
+        custom: []
+        name: stylist
+        description: 'ID stylist.'
+        required: true
+        example: stylist-abc123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      stylist: stylist-abc123
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/reviews
+    metadata:
+      custom: []
+      groupName: Reviews
+      groupDescription: |-
+
+        Lihat dan kirim review untuk stylist.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Kirim Review'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      stylist_id:
+        custom: []
+        name: stylist_id
+        description: 'ID stylist.'
+        required: true
+        example: stylist-abc123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      rating:
+        custom: []
+        name: rating
+        description: 'Rating 1-5.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      comment:
+        custom: []
+        name: comment
+        description: Komentar.
+        required: false
+        example: 'Pelayanan sangat memuaskan'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      booking_id:
+        custom: []
+        name: booking_id
+        description: 'ID booking terkait.'
+        required: false
+        example: bk-abc12345
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      stylist_id: stylist-abc123
+      rating: 5
+      comment: 'Pelayanan sangat memuaskan'
+      booking_id: bk-abc12345
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
